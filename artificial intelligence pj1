@@ -1,0 +1,88 @@
+# ==========================================
+# PROJECT 1: RULE-BASED AI CHATBOT
+# ==========================================
+
+print("=" * 50)
+print("       WELCOME TO RULE-BASED AI CHATBOT")
+print("=" * 50)
+
+# Predefined responses stored in a dictionary
+
+responses = {
+    "hello": "Hello! Nice to meet you.",
+    "hi": "Hi there! How can I help you?",
+    "hey": "Hey! What's up?",
+    "good morning": "Good morning! Have a great day.",
+    "good evening": "Good evening! How was your day?",
+
+    "how are you": "I'm doing great! Thanks for asking.",
+    "what is your name": "My name is DecodeBot.",
+    "who are you": "I am a simple rule-based AI chatbot.",
+    "what can you do": "I can answer predefined questions.",
+    "are you a robot": "Yes! I am a software chatbot.",
+
+    "what is ai": "AI stands for Artificial Intelligence.",
+    "what is python": "Python is a popular programming language.",
+    "what is chatbot": "A chatbot is a program designed to communicate with users.",
+    "what is machine learning": "Machine Learning allows computers to learn from data.",
+    "what is deep learning": "Deep Learning is a branch of Machine Learning.",
+
+    "thank you": "You're welcome!",
+    "thanks": "Happy to help!",
+    "good job": "Thank you! I appreciate it.",
+    "nice": "Glad you liked it!",
+
+    "bye": "Goodbye! Have a great day."
+}
+
+print("\n🤖 DecodeBot: Hello! I am DecodeBot.")
+print("🤖 DecodeBot: Ask me something!")
+print("🤖 DecodeBot: Type 'exit' to close the chatbot.\n")
+
+
+# Continuous chatbot loop
+
+while True:
+
+    # Get input from user
+
+    raw_input = input("You: ")
+
+
+    # Input sanitization and normalization
+
+    user_input = raw_input.lower().strip()
+
+
+    # Exit condition
+
+    if user_input in ["exit", "quit"]:
+
+        print("\n🤖 DecodeBot: Thank you for chatting with me!")
+        print("🤖 DecodeBot: Goodbye! 👋")
+
+        break
+
+
+    # Empty input handling
+
+    elif user_input == "":
+
+        print("🤖 DecodeBot: Please enter a message.")
+
+
+    # Find response using dictionary
+
+    else:
+
+        reply = responses.get(
+            user_input,
+            "Sorry, I don't understand that question."
+        )
+
+        print("🤖 DecodeBot:", reply)
+
+
+print("\n" + "=" * 50)
+print("           CHATBOT PROGRAM ENDED")
+print("=" * 50)

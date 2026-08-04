@@ -1,0 +1,61 @@
+import pandas as pd
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+
+# Laptop dataset
+data = {
+    "Laptop": [
+        "HP Victus",
+        "Lenovo IdeaPad Gaming 3",
+        "ASUS TUF F15",
+        "Dell Inspiron 15",
+        "Acer Aspire 7",
+        "MacBook Air M2",
+        "Lenovo ThinkPad E14",
+        "ASUS VivoBook"
+    ],
+
+    "Features": [
+        "gaming i5 16gb ram 512gb ssd rtx battery",
+        "gaming ryzen5 16gb ram 512gb ssd performance",
+        "gaming i7 16gb ram 1tb ssd rtx",
+        "student i5 8gb ram 512gb ssd battery",
+        "gaming i5 8gb ram 512gb ssd",
+        "editing m2 8gb ram 256gb ssd battery",
+        "coding i5 16gb ram 512gb ssd battery",
+        "student coding i5 8gb ram 512gb ssd"
+    ]
+}
+
+df = pd.DataFrame(data)
+
+# User input
+print("=== AI Laptop Recommendation System ===")
+user_input = input(
+    "Enter your requirements (example: gaming 16gb i5 battery): "
+)
+
+# TF-IDF vectorization
+vectorizer = TfidfVectorizer()
+
+vectors = vectorizer.fit_transform(
+    df["Features"].tolist() + [user_input]
+)
+
+# Similarity
+similarity = cosine_similarity(vectors[-1], vectors[:-1])
+
+scores = similarity.flatten()
+
+df["Score"] = scores
+
+# Top recommendations
+result = df.sort_values(by="Score", ascending=False)
+
+print("\nTop Laptop Recommendations:\n")
+
+for i in range(3):
+    print(
+        f"{i+1}. {result.iloc[i]['Laptop']} "
+        f"({result.iloc[i]['Score'] * 100:.2f}% match)"
+    )
